@@ -5,6 +5,7 @@
 
 import React, { useState } from "react";
 import { ShoppingCart, Menu, X, Compass, Globe, MessageSquare } from "lucide-react";
+import CurrencySelector from "./CurrencySelector";
 
 interface HeaderProps {
   currentTab: string;
@@ -22,7 +23,10 @@ export default function Header({ currentTab, setTab, cartCount, openCart }: Head
     { label: "Experiences", tab: "experiences" },
     { label: "Self-Drive Routes", tab: "routes" },
     { label: "Places to Stay", tab: "stays" },
+    { label: "Shop", tab: "shop" },
+    { label: "Insights", tab: "blog" },
     { label: "Plan Your Trip", tab: "trip-planner" },
+    { label: "Partnerships", tab: "partnerships" },
     { label: "About", tab: "about" },
     { label: "Contact", tab: "contact" },
   ];
@@ -75,6 +79,9 @@ export default function Header({ currentTab, setTab, cartCount, openCart }: Head
 
           {/* Right Side Controls */}
           <div id="header-controls" className="flex items-center space-x-3 sm:space-x-6">
+            {/* Global Currency Dropdown */}
+            <CurrencySelector className="hidden sm:inline-flex text-[10px]" />
+
             {/* Language Switcher */}
             <div className="relative group">
               <button className="flex items-center space-x-1 px-2.5 py-1.5 text-[10px] font-bold uppercase tracking-widest text-brand-charcoal/50 hover:text-brand-terracotta transition-colors">
@@ -153,7 +160,11 @@ export default function Header({ currentTab, setTab, cartCount, openCart }: Head
               </button>
             );
           })}
-          <div className="pt-4 px-4">
+          <div className="pt-4 px-4 flex flex-col space-y-4">
+            <div className="flex items-center justify-between border-t border-brand-charcoal/10 pt-4">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-brand-charcoal/40">Display Currency</span>
+              <CurrencySelector />
+            </div>
             <button
               onClick={() => handleNavClick("experiences")}
               className="w-full py-3 bg-brand-charcoal hover:bg-brand-terracotta text-white font-bold text-center transition-colors text-xs uppercase tracking-[0.2em]"

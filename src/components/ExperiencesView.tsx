@@ -7,6 +7,8 @@ import React, { useState } from "react";
 import { Star, Clock, Users, MapPin, Globe, Check, X, Calendar, ArrowLeft, Heart, ShoppingCart } from "lucide-react";
 import { experiences } from "../data";
 import { Experience } from "../types";
+import { useCurrency } from "./CurrencyContext";
+import CurrencySelector from "./CurrencySelector";
 
 interface ExperiencesViewProps {
   selectedId: string | null;
@@ -19,6 +21,8 @@ export default function ExperiencesView({
   setSelectedId,
   onAddToCart,
 }: ExperiencesViewProps) {
+  const { formatPrice } = useCurrency();
+
   // Listing state
   const [categoryFilter, setCategoryFilter] = useState<string>("All");
   const [priceFilter, setPriceFilter] = useState<number>(6000); // Max budget limit
@@ -226,11 +230,17 @@ export default function ExperiencesView({
           {/* Sidebar Booking Card */}
           <div className="lg:col-span-1">
             <div className="sticky top-28 bg-white border border-brand-charcoal/10 p-6 space-y-6">
-              <div className="space-y-1">
-                <span className="block text-[9px] text-brand-charcoal/40 uppercase tracking-widest font-bold">Booking Price</span>
-                <div className="flex items-baseline space-x-1">
-                  <span className="font-mono text-2xl sm:text-3xl font-bold text-brand-terracotta">N$ {exp.priceNad.toLocaleString()}</span>
-                  <span className="text-brand-charcoal/40 text-xs">/ guest</span>
+              <div className="flex items-start justify-between border-b border-brand-charcoal/5 pb-4">
+                <div className="space-y-1">
+                  <span className="block text-[9px] text-brand-charcoal/40 uppercase tracking-widest font-bold">Booking Price</span>
+                  <div className="flex items-baseline space-x-1">
+                    <span className="font-mono text-xl sm:text-2xl font-bold text-brand-terracotta">{formatPrice(exp.priceNad)}</span>
+                    <span className="text-brand-charcoal/40 text-[10px]">/ guest</span>
+                  </div>
+                </div>
+                <div className="flex flex-col items-end space-y-1">
+                  <span className="text-[9px] text-brand-charcoal/40 uppercase tracking-widest font-bold">Currency</span>
+                  <CurrencySelector showIcon={false} />
                 </div>
               </div>
 
@@ -273,7 +283,7 @@ export default function ExperiencesView({
                 {bookingDate && (
                   <div className="border-t border-brand-charcoal/10 pt-4 flex items-center justify-between text-xs font-semibold text-brand-charcoal">
                     <span>Total Cost ({bookingGuests} {bookingGuests > 1 ? "guests" : "guest"}):</span>
-                    <span className="font-mono text-base font-bold text-brand-terracotta">N$ {totalCost.toLocaleString()}</span>
+                    <span className="font-mono text-base font-bold text-brand-terracotta">{formatPrice(totalCost)}</span>
                   </div>
                 )}
 
@@ -356,7 +366,7 @@ export default function ExperiencesView({
             onChange={(e) => setPriceFilter(parseInt(e.target.value))}
             className="accent-brand-terracotta h-1 rounded-lg cursor-pointer bg-brand-charcoal/10"
           />
-          <span className="font-mono font-bold text-brand-terracotta">N$ {priceFilter.toLocaleString()}</span>
+          <span className="font-mono font-bold text-brand-terracotta">{formatPrice(priceFilter)}</span>
         </div>
       </div>
 
@@ -418,7 +428,7 @@ export default function ExperiencesView({
                   </div>
                   <div>
                     <span className="text-[9px] text-brand-charcoal/40 uppercase block tracking-widest text-right">Per guest</span>
-                    <span className="font-mono font-bold text-brand-terracotta">N$ {exp.priceNad.toLocaleString()}</span>
+                    <span className="font-mono font-bold text-brand-terracotta">{formatPrice(exp.priceNad)}</span>
                   </div>
                 </div>
               </div>

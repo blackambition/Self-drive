@@ -15,9 +15,12 @@ import RoutesView from "./components/RoutesView";
 import StaysView from "./components/StaysView";
 import PlanTripView from "./components/PlanTripView";
 import AboutView from "./components/AboutView";
+import PartnershipsView from "./components/PartnershipsView";
 import CheckoutView from "./components/CheckoutView";
 import DownloadsView from "./components/DownloadsView";
-import { CartItem, Order, Experience, SelfDriveRoute } from "./types";
+import BlogView from "./components/BlogView";
+import ShopView from "./components/ShopView";
+import { CartItem, Order, Experience, SelfDriveRoute, Product } from "./types";
 
 export default function App() {
   // Navigation Routing States
@@ -112,6 +115,33 @@ export default function App() {
           quantity: 1,
           productType: "route",
           slug: route.slug,
+        },
+      ];
+    });
+  };
+
+  const handleAddProductToCart = (prod: Product, variant?: string, quantity: number = 1) => {
+    const selectedVar = variant || null;
+    const cartId = selectedVar ? `${prod.id}-${selectedVar}` : prod.id;
+    setCart((prev) => {
+      const existing = prev.find((item) => item.cartId === cartId);
+      if (existing) {
+        return prev.map((item) =>
+          item.cartId === cartId ? { ...item, quantity: item.quantity + quantity } : item
+        );
+      }
+      return [
+        ...prev,
+        {
+          cartId,
+          productId: prod.id,
+          title: prod.title,
+          image: prod.image,
+          priceNad: prod.priceNad,
+          quantity,
+          productType: "product",
+          slug: prod.slug,
+          selectedVariant: selectedVar,
         },
       ];
     });
@@ -213,11 +243,37 @@ export default function App() {
           />
         )}
 
+        {/* Integrated Online Store */}
+        {currentTab === "shop" && (
+          <ShopView
+            selectedId={selectedItemId}
+            setSelectedId={setSelectedItemId}
+            onAddToCart={handleAddProductToCart}
+            openCart={() => setIsCartOpen(true)}
+          />
+        )}
+        {currentTab === "detail-product" && (
+          <ShopView
+            selectedId={selectedItemId}
+            setSelectedId={setSelectedItemId}
+            onAddToCart={handleAddProductToCart}
+            openCart={() => setIsCartOpen(true)}
+          />
+        )}
+
         {/* Plan Your Trip */}
         {currentTab === "trip-planner" && <PlanTripView />}
 
+        {/* Local Tips & Insights Blog */}
+        {currentTab === "blog" && (
+          <BlogView setTab={handleSetTab} />
+        )}
+
         {/* About Stewardship */}
         {currentTab === "about" && <AboutView />}
+
+        {/* Partnerships & Sustainability */}
+        {currentTab === "partnerships" && <PartnershipsView />}
 
         {/* Contact Us */}
         {currentTab === "contact" && (

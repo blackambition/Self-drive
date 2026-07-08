@@ -7,6 +7,8 @@ import React, { useState } from "react";
 import { Star, Compass, Calendar, Check, ArrowLeft, Heart, ShoppingCart, Download, AlertTriangle, Map } from "lucide-react";
 import { selfDriveRoutes } from "../data";
 import { SelfDriveRoute, DifficultyLevel } from "../types";
+import { useCurrency } from "./CurrencyContext";
+import CurrencySelector from "./CurrencySelector";
 
 interface RoutesViewProps {
   selectedId: string | null;
@@ -19,6 +21,8 @@ export default function RoutesView({
   setSelectedId,
   onAddRouteToCart,
 }: RoutesViewProps) {
+  const { formatPrice } = useCurrency();
+
   // Listing filter states
   const [difficultyFilter, setDifficultyFilter] = useState<string>("All");
   const [durationFilter, setDurationFilter] = useState<string>("All");
@@ -176,11 +180,17 @@ export default function RoutesView({
           {/* Sidebar checkout panel */}
           <div className="lg:col-span-1">
             <div className="sticky top-28 bg-white border border-brand-charcoal/10 p-6 space-y-6">
-              <div className="space-y-1">
-                <span className="block text-[9px] text-brand-charcoal/40 uppercase tracking-widest font-bold font-sans">Digital Product</span>
-                <div className="flex items-baseline space-x-1">
-                  <span className="font-mono text-2xl sm:text-3xl font-bold text-brand-terracotta">N$ {route.priceNad.toLocaleString()}</span>
-                  <span className="text-brand-charcoal/40 text-xs">/ one-off download</span>
+              <div className="flex items-start justify-between border-b border-brand-charcoal/5 pb-4">
+                <div className="space-y-1">
+                  <span className="block text-[9px] text-brand-charcoal/40 uppercase tracking-widest font-bold font-sans">Digital Product</span>
+                  <div className="flex items-baseline space-x-1">
+                    <span className="font-mono text-xl sm:text-2xl font-bold text-brand-terracotta">{formatPrice(route.priceNad)}</span>
+                    <span className="text-brand-charcoal/40 text-[10px]">/ one-off download</span>
+                  </div>
+                </div>
+                <div className="flex flex-col items-end space-y-1">
+                  <span className="text-[9px] text-brand-charcoal/40 uppercase tracking-widest font-bold font-sans">Currency</span>
+                  <CurrencySelector showIcon={false} />
                 </div>
               </div>
 
@@ -336,7 +346,7 @@ export default function RoutesView({
                   </span>
                   <div>
                     <span className="text-[9px] text-brand-charcoal/40 uppercase block tracking-widest text-right">One-off</span>
-                    <span className="font-mono font-bold text-brand-terracotta">N$ {route.priceNad.toLocaleString()}</span>
+                    <span className="font-mono font-bold text-brand-terracotta">{formatPrice(route.priceNad)}</span>
                   </div>
                 </div>
               </div>

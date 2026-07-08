@@ -6,6 +6,8 @@
 import React from "react";
 import { X, Trash2, Calendar, Users, ShoppingBag, ArrowRight } from "lucide-react";
 import { CartItem } from "../types";
+import { useCurrency } from "./CurrencyContext";
+import CurrencySelector from "./CurrencySelector";
 
 interface CartDrawerProps {
   isOpen: boolean;
@@ -15,13 +17,6 @@ interface CartDrawerProps {
   onUpdateQuantity: (cartId: string, quantity: number) => void;
   onCheckout: () => void;
 }
-
-// Fixed conversion rates for currency placeholders
-const EXCHANGE_RATES = {
-  ZAR: 1.0,  // Namibian Dollar is pegged 1:1 with South African Rand
-  USD: 0.055, // 1 NAD = ~0.055 USD
-  EUR: 0.051, // 1 NAD = ~0.051 EUR
-};
 
 export default function CartDrawer({
   isOpen,
@@ -33,10 +28,10 @@ export default function CartDrawer({
 }: CartDrawerProps) {
   if (!isOpen) return null;
 
+  const { formatPrice } = useCurrency();
+
   const totalNad = cartItems.reduce((acc, item) => acc + item.priceNad * item.quantity, 0);
-  const totalUsd = totalNad * EXCHANGE_RATES.USD;
-  const totalEur = totalNad * EXCHANGE_RATES.EUR;
-  const totalZar = totalNad * EXCHANGE_RATES.ZAR;
+
 
   return (
     <div className="fixed inset-0 z-50 overflow-hidden">
@@ -54,12 +49,15 @@ export default function CartDrawer({
               <ShoppingBag className="w-5 h-5 text-amber-600" />
               <h2 className="text-base font-serif font-bold text-stone-900">Your Booking Cart</h2>
             </div>
-            <button
-              onClick={onClose}
-              className="text-stone-400 hover:text-stone-600 p-1.5 rounded-full hover:bg-stone-100 transition-colors"
-            >
-              <X className="w-5 h-5" />
-            </button>
+            <div className="flex items-center space-x-3">
+              <CurrencySelector showIcon={false} />
+              <button
+                onClick={onClose}
+                className="text-stone-400 hover:text-stone-600 p-1.5 rounded-full hover:bg-stone-100 transition-colors"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
           </div>
 
           {/* Cart Items List */}
@@ -99,11 +97,11 @@ export default function CartDrawer({
                   {/* Product Info */}
                   <div className="flex-1 min-w-0">
                     <span className="inline-block text-[10px] font-bold uppercase tracking-wider text-amber-600 bg-amber-50 px-1.5 py-0.5 rounded mb-1">
-                      {item.productType === "experience" ? "Cultural Tour" : "Digital Route"}
+                      {item.productType === "experience" ? "Cultural Tour" : item.productType === "route" ? "Digital Route" : "Physical Product"}
                     </span>
                     <h4 className="text-xs font-bold text-stone-900 truncate">{item.title}</h4>
-                    <p className="text-[11px] text-stone-500 mt-0.5">
-                      Price: N$ {item.priceNad.toLocaleString()}
+                    <p className="text-[11px] text-stone-500 mt-0.5 font-semibold">
+                      Price: {formatPrice(item.priceNad)}
                     </p>
 
                     {/* Meta information for experiences */}
@@ -130,6 +128,18 @@ export default function CartDrawer({
                         <span className="bg-stone-50 text-stone-500 border border-stone-100 rounded px-1.5 py-0.5">
                           Instant GPX / PDF Download
                         </span>
+                      </div>
+                    )}
+
+                    {/* Meta info for physical products */}
+                    {item.productType === "product" && (
+                      <div className="flex flex-col gap-1 mt-1.5 text-[10px] text-stone-400">
+                        {item.selectedVariant && (
+                          <span className="inline-block bg-stone-100 text-stone-600 border border-stone-200/50 rounded px-1.5 py-0.5 self-start">
+                            Variant: {item.selectedVariant}
+                          </span>
+                        )}
+                        <span className="text-[9px] text-stone-400 italic">Ships from Opuwo</span>
                       </div>
                     )}
 
@@ -177,19 +187,14 @@ export default function CartDrawer({
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between text-stone-500 text-xs">
                   <span>Booking Subtotal</span>
-                  <span>N$ {totalNad.toLocaleString()}</span>
+                  <span className="font-semibold">{formatPrice(totalNad)}</span>
                 </div>
                 <div className="flex items-center justify-between text-stone-900 font-serif font-bold text-base border-t border-stone-200/50 pt-2">
                   <span>Grand Total</span>
                   <div className="text-right">
-                    <span className="block text-amber-700">N$ {totalNad.toLocaleString()}</span>
-                    {/* Currency estimate conversions */}
-                    <div className="flex items-center space-x-1 justify-end text-[10px] text-stone-400 font-normal font-sans mt-0.5">
-                      <span>&asymp; R {totalZar.toLocaleString()}</span>
-                      <span>&bull;</span>
-                      <span>$ {totalUsd.toLocaleString(undefined, { maximumFractionDigits: 2 })}</span>
-                      <span>&bull;</span>
-                      <span>&euro; {totalEur.toLocaleString(undefined, { maximumFractionDigits: 2 })}</span>
+                    <span className="block text-amber-700">{formatPrice(totalNad)}</span>
+                    <div className="text-[10px] text-stone-400 font-normal font-sans mt-0.5">
+                      Prices dynamically updated with live rates
                     </div>
                   </div>
                 </div>

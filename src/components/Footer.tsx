@@ -88,6 +88,11 @@ export default function Footer({ setTab }: FooterProps) {
                 </button>
               </li>
               <li>
+                <button onClick={() => setTab("shop")} className="hover:text-amber-500 transition-colors">
+                  Integrated Online Shop
+                </button>
+              </li>
+              <li>
                 <button onClick={() => setTab("routes")} className="hover:text-amber-500 transition-colors">
                   Digital Self-Drive Routes
                 </button>
@@ -98,6 +103,11 @@ export default function Footer({ setTab }: FooterProps) {
                 </button>
               </li>
               <li>
+                <button onClick={() => setTab("blog")} className="hover:text-amber-500 transition-colors">
+                  Local Tips & Insights
+                </button>
+              </li>
+              <li>
                 <button onClick={() => setTab("trip-planner")} className="hover:text-amber-500 transition-colors">
                   Plan Your Trip & AI Assistant
                 </button>
@@ -105,6 +115,11 @@ export default function Footer({ setTab }: FooterProps) {
               <li>
                 <button onClick={() => setTab("about")} className="hover:text-amber-500 transition-colors">
                   About Our Stewardship
+                </button>
+              </li>
+              <li>
+                <button onClick={() => setTab("partnerships")} className="hover:text-amber-500 transition-colors">
+                  Partnerships & Monetization
                 </button>
               </li>
               <li>

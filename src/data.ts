@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { Experience, SelfDriveRoute, Accommodation, BlogPost, Testimonial, DifficultyLevel } from "./types";
+import { Experience, SelfDriveRoute, Accommodation, BlogPost, Testimonial, DifficultyLevel, Product } from "./types";
 
 // Asset paths
 export const IMAGES = {
@@ -452,110 +452,116 @@ export const accommodations: Accommodation[] = [
 export const blogPosts: BlogPost[] = [
   {
     id: "post-1",
-    title: "Himba Cultural Etiquette: Essential Do's and Don'ts for Travelers",
-    slug: "himba-cultural-etiquette-dos-donts",
-    excerpt: "Visiting a Himba village is an unforgettable cultural experience, but it requires deep respect and understanding. Learn how to be a welcomed guest.",
-    content: `Visiting a Himba village (or *onganda*) is a rare privilege. The Himba people are one of Namibia's last semi-nomadic tribes, maintaining their beautiful culture and semi-arid lifestyle in Kaokoland despite the pressures of modern life.
+    title: "Best time to spot desert-adapted wildlife",
+    slug: "best-time-spot-desert-adapted-wildlife",
+    excerpt: "Spotting Kunene's elusive desert-adapted elephants, black rhinos, and lions requires knowing the seasonal migrations and waterhole dynamics. Here is your local wildlife tracking guide.",
+    content: `Spotting desert-adapted wildlife in the rugged Kunene Region is one of the most rewarding adventures in Africa. Unlike the lush national parks of other African nations, Kunene is a hyper-arid desert where animals have evolved incredible behaviors to survive without open water for days on end.
 
-To ensure your visit is supportive and respectful, keep these essential rules in mind:
+To increase your chances of witnessing these majestic creatures, timing and positioning are everything.
 
-### 1. Always Go With a Local Guide
-Never drive into a Himba village on your own. It is the equivalent of a stranger walking into your living room unannounced. Always book an authorized guide from Opuwo or Epupa. The guide acts as your translator, explains the village layout, and introduces you to the elder or headman.
+### 1. The Dry Season (June to October) — Peak Viewing
+The absolute best time to spot desert-adapted elephants and black rhinos is during the cold, dry winter months. As water pools in the interior dry up entirely, family herds are forced to migrate along the sandy riverbeds of the Hoanib, Hoarusib, and Huab rivers.
+- **Why it is great**: Animals congregate around the remaining natural springs and deep wells dug by hand in the sandy washes.
+- **Where to go**: The Purros Conservancy and the Hoanib River gorge are prime locations.
+- **What you will see**: Desert-adapted elephants shaking ana trees to drop seed pods, or gemsbok scaling high gravel ridges in the morning cool.
 
-### 2. Present a Traditional Gift
-When entering an *onganda*, it is custom to present a gift (known as a *gift of respect*) to the village headman. Your guide will help you buy these supplies in Opuwo. Proper gifts include:
-- Maize meal (staple food)
-- Cooking oil
-- Tea leaves or sugar
-- Yeast or salt
+### 2. The Hot, Dry Months (November to December)
+As temperatures soar before the summer rains, wildlife activity is highly concentrated. Elephants will bathe in the sand to cool down, and desert lions can occasionally be spotted tracking prey along the shaded canyon walls. Be prepared for extreme heat (often exceeding 40°C in Opuwo and Purros).
 
-Do not give sweets, candies, or soft drinks. There is no dental care in these remote valleys, and sugary foods cause severe tooth decay, especially for children.
+### 3. The Wet Season (January to April) — The Green Desert
+When the ephemeral rivers flow, the desert transforms. Wildflowers and fresh grasses cover the clay plains of Purros and the Marienfluss.
+- **The challenge**: Wildlife disperses deep into the mountains, away from the riverbeds, as water is now abundant. Tracking becomes highly difficult.
+- **The reward**: Newborn calves and cubs, stunning green vistas, and spectacular birdwatching along the Kunene River.
 
-### 3. Respect the Sacred Fire (Okuruwo)
-At the center of every Himba village stands the *Okuruwo*, the sacred ancestry fire. It represents the link between the living family, the cattle, and their ancestors. The fire must never be crossed by visitors. Your guide will show you where the fire is located—it usually sits on a straight path between the headman's hut and the cattle kraal. Always walk around it, never walk through this invisible line.
+**Pro Travel Tip**: When driving through these remote riverbeds, never approach an elephant on foot, and always keep a respectful distance of at least 50 meters in your 4x4.
 
-### 4. Photography Etiquette
-Himba people are famous for their beautiful ochre-braided hair and leather attire. It is natural to want to take photos, but you must treat them with human dignity:
-- **Always ask first**: Use your guide or gesture with your camera to ask for permission.
-- **Show them the picture**: Let them see the screen afterwards—it builds wonderful trust and smiles!
-- **Do not pay individuals for photos**: This turns people into photographic objects and causes severe arguments in the community. Instead, book community-managed tours where fees go to the collective village fund.
+---
 
-By following these simple steps, you ensure that tourism remains a force for cultural pride and economic support in the Kunene Region!`,
-    image: IMAGES.himbaVillage,
-    author: "Uarije Karutja",
-    publishDate: "July 2, 2026",
-    category: "Culture",
+*Ready to track Kunene's giants? Check out our dedicated GPS itinerary:*
+**Recommended Route**: [The Desert Elephant Trail]`,
+    image: "https://picsum.photos/seed/elephant/800/600",
+    author: "Johannes Ruiter",
+    publishDate: "July 5, 2026",
+    category: "Wildlife",
     readTime: "5 min read",
+    linkedRouteId: "route-2",
   },
   {
     id: "post-2",
-    title: "Opuwo to Epupa Falls: Gravel Road Conditions & Safety Travel Guide",
-    slug: "opuwo-to-epupa-falls-safety-guide",
-    excerpt: "Planning to drive the C43 north to the waterfall? Read our latest road report covering gravel corrugations, riverbeds, and average drive times.",
-    content: `The drive from Opuwo to Epupa Falls is one of Namibia’s classic gravel road routes. Covering roughly 180 kilometers of the C43 highway, it takes you from the bustling capital of Kunene directly to the peaceful oasis of the Kunene River.
+    title: "Navigating the gravel roads of Kunene",
+    slug: "navigating-gravel-roads-kunene",
+    excerpt: "Gravel road corrugations, steep mountain passes, and sand tracks require specific driving skills and tyre setups. Learn how the locals navigate Kaokoland.",
+    content: `Namibia’s Kunene Region (traditionally known as Kaokoland) is a self-drive paradise, but its gravel roads are notoriously unforgiving. From deep sandy river channels to the extreme rocky gradients of Van Zyl's Pass, driving here requires specialized preparation and respect.
 
-Here is what you need to expect to drive it safely:
+Here is the ultimate guide to keeping your 4x4 on track and avoiding shredded tyres.
 
-### The Road Surface (C43)
-The entire route is gravel. Depending on when the government road-graders last passed through, you will encounter varying levels of:
-- **Corrugations**: The vibrating 'washboard' surface. This can loosen bolts on your vehicle and cause you to lose traction if you drive too fast.
-- **Deep Dust**: When trucks pass, visibility drops to zero. Slow down or pull over until the dust clears.
-- **Sharp Rocks**: Kaokoland gravel is notoriously sharp, made of quartz and basalt. Punctures are very common.
+### 1. Tyre Pressure is Your Lifeline
+The single most important rule of gravel driving is adjusting your tyre pressure. Do not run highway-inflated tyres (2.2+ bar) on Kaokoland gravel.
+- **Standard Gravel (C43 to Epupa)**: Deflate to **1.6 bar**. This softens the ride over corrugated 'washboard' tracks and prevents sharp rocks from puncturing the tread.
+- **Deep Sand (Purros riverbeds)**: Deflate to **1.2 bar** or lower. This widens the tyre's footprint, letting you float over soft Kalahari sand rather than digging in.
+- **Sharp Rocks (Van Zyl's Pass)**: Maintain around **1.5 - 1.6 bar** to protect sidewalls from pinch-flats against jagged rocks.
 
-### Essential Vehicle Requirements
-Can you drive this in a sedan? While some rental sedans attempt it in the dry season, we **strongly recommend a high-clearance vehicle**, preferably a 4x4. The clearance is needed for dry river dips and rocky sections.
+### 2. Manage Your Speed
+Corrugations can cause your vehicle to slide or lose braking control. Keep your speed between **60 - 80 km/h** on open gravel, and drop to **20 - 30 km/h** as soon as the track becomes winding or has blind dips.
+- **Warning**: Dry river crossings often appear suddenly. If you hit a dry dip at 100 km/h, you risk destroying your suspension or rolling your vehicle.
 
-### Average Speed and Drive Time
-Do not expect to drive at 100 km/h. A safe and comfortable speed is **60 - 80 km/h** on straight sections, dropping to **20 - 30 km/h** in winding mountain passes and dry river dips.
-- **Total drive time**: Plan for **3.5 to 4 hours** of focused driving.
+### 3. Dust Visibility (The 'Whiteout')
+When a heavy supply truck or another overland vehicle passes you, they will kick up a dense cloud of dust that completely blocks visibility.
+- **Action**: Immediately slow down, pull slightly to the left, and wait for the air to clear. Never attempt to overtake in a dust cloud!
 
-### Crucial Safety Tips
-1. **Deflate Your Tyres**: Dropping your tyre pressure from 2.2 bar (standard tar road) to around **1.6 bar** increases your tyre's footprint, cushioning your suspension and drastically reducing the risk of a stone puncture.
-2. **Watch for Livestock**: Himba cattle, goats, and donkeys graze along the road. They can run out unexpectedly. Slow down when passing herds.
-3. **Refuel fully in Opuwo**: Opuwo is the last reliable place to get 50ppm diesel and unleaded petrol. Fill up your main tank and any jerry cans before heading north.
+### 4. Carry the Right Recovery Gear
+Never travel without:
+- **Two high-quality spare tyres** (same size as your active tyres).
+- A heavy-duty 12V air compressor.
+- A reliable tyre pressure gauge.
+- A robust tow strap and a spade.
 
-Drive carefully, enjoy the magnificent mopane forests, and we will see you at the waterfall!`,
+---
+
+*Planning a major overland loop? Get our highly accurate GPX tracks for peace of mind:*
+**Recommended Route**: [The Ultimate Kaokoland Loop]`,
     image: IMAGES.overlandMarienfluss,
     author: "Kunene Trails Team",
-    publishDate: "June 25, 2026",
+    publishDate: "June 28, 2026",
     category: "Safety",
-    readTime: "4 min read",
+    readTime: "6 min read",
+    linkedRouteId: "route-1",
   },
   {
     id: "post-3",
-    title: "How to Prepare for the Remote Marienfluss Valley: A Self-Drive Checklist",
-    slug: "how-to-prepare-marienfluss-valley",
-    excerpt: "Headed to Namibia’s most isolated frontier? Here is our ultimate checklist covering water, fuel capacity, spares, and Van Zyl's pass rules.",
-    content: `The Marienfluss Valley is one of Namibia's ultimate overland frontiers. Situated in the extreme north-west, bordered by the Kunene River and the dry Hartmann mountains, it offers jaw-dropping wilderness.
+    title: "A day in the life of a Himba guide",
+    slug: "day-in-the-life-himba-guide",
+    excerpt: "What is it like to act as the cultural bridge between semi-nomadic villages and international overlanders? We spend a day on trail with Opuwo guide Uarije.",
+    content: `To the casual traveler, the clay-domed huts and red-ochre hairstyles of the Himba people look like a scene from another century. But for local guide Uarije Karutja, this is simply home, family, and a living heritage that requires careful protection.
 
-However, there is **no cell reception, no shops, no water supplies, and no fuel** for hundreds of kilometers. A breakdown here can be life-threatening without preparation.
+We spent a day in Opuwo with Uarije to understand how he balances modern tourism with centuries-old traditional values.
 
-### 1. Water is Life (Minimum 60 Liters)
-Carry at least **10 liters of water per person per day**, with a 3-day buffer. Use heavy-duty water tanks inside your vehicle, not flimsy plastic bottles that can crack on rough corrugated roads.
+### 07:00 AM — Preparing the Gifts of Respect
+Uarije's day starts at the Opuwo market. Before taking any traveler to a traditional *onganda* (Himba village), he hand-selects the traditional gifts of respect.
+- "We never pay cash to individuals when entering a village," Uarije explains. "We buy staple foods—maize meal, sugar, cooking oil, and tea. This supports the whole village collectively and feeds families. It's how we show we are guests, not spectators."
 
-### 2. Fuel Calculations
-Calculate your vehicle's fuel range in heavy sand. A vehicle that uses 10L/100km on tar can easily use **18L - 25L/100km** in low-range 4x4 sand driving.
-- You must carry enough fuel to go from Opuwo, down the pass, drive the valley, and return via Rooidrum to Opuwo (approx. 500km of heavy 4x4 driving).
-- Bring at least **two 20L metal jerry cans** in addition to your vehicle's long-range tank.
+### 09:00 AM — The Cultural Briefing
+Before starting the 4x4 engine, Uarije meets his travelers in Opuwo. He conducts a thorough briefing on Himba etiquette.
+- "I teach them about the *Okuruwo* (the sacred ancestry fire) and why we must never walk between it and the headman's hut. I explain that children shouldn't be handed sweets directly, as there are no dentists in the bush. Communication is the key to respect."
 
-### 3. Tyre Preparation & Spares
-The rocks in the passes will shred cheap highway tyres. You must have:
-- **All-Terrain (A/T) or Mud-Terrain (M/T)** tyres with robust 3-ply sidewalls.
-- **Two identical spare tyres** in perfect condition.
-- A **high-lift jack** or bottle jack with a flat wooden support plate (to prevent sinking in soft sand).
-- A 12V air compressor and a tyre-repair plug kit.
+### 11:30 AM — Crossing the Threshold
+Arriving at a village 30km west of Opuwo, Uarije approaches first. He greets the village elder in Otjiherero, asking for permission to bring guests inside the kraal.
+Once welcomed, Uarije translates. He doesn't just show off the traditional *otjize* (the red-ochre paste Himba women use as sunscreen and soap); he facilitates genuine conversations. Travelers ask about rain patterns; Himba grandmothers ask where the travelers' families live and how many cattle they own.
 
-### 4. Communication: Satellite is Essential
-Do not rely on standard mobile networks. Once you cross Okongwati, signal is gone. You should hire:
-- A **Satellite Phone** (Iridium network) or a **Garmin inReach** satellite messenger for emergencies.
-- Let someone in Opuwo know your planned route and estimated return date.
+### 03:00 PM — Direct Impact Auditing
+Back at the cooperative office in Opuwo, Uarije logs the village visit. A portion of the traveler’s fee is deposited directly into the village's community well fund.
+- "My job is to be a bridge," says Uarije. "When done right, tourism gives our youth a reason to be proud of their customs, while bringing clean water and school supplies to our community. It is a delicate balance, but it is our future."
 
-Follow this checklist, respect the incredible desert landscapes, and enjoy a once-in-a-lifetime overland journey!`,
-    image: IMAGES.heroSunset,
-    author: "Johannes Ruiter",
-    publishDate: "May 18, 2026",
+---
+
+*Experience a deeply respectful, guide-led cultural encounter with Uarije:*
+**Recommended Tour**: [Authentic Himba Village Visit]`,
+    image: IMAGES.himbaVillage,
+    author: "Uarije Karutja",
+    publishDate: "June 15, 2026",
     category: "Guides",
-    readTime: "7 min read",
+    readTime: "5 min read",
+    linkedExperienceId: "exp-1",
   },
 ];
 
@@ -588,3 +594,355 @@ export const testimonials: Testimonial[] = [
     tripType: "Custom Route Planning",
   },
 ];
+
+export const products: Product[] = [
+  {
+    id: "prod-1",
+    title: "Traditional Himba Otjize – 100g Jar",
+    slug: "traditional-himba-otjize-100g",
+    category: "Otjize & Body Care",
+    priceNad: 220,
+    compareAtPriceNad: 250,
+    image: "https://picsum.photos/seed/otjize100/600/600",
+    gallery: [
+      "https://picsum.photos/seed/otjize100/600/600",
+      "https://picsum.photos/seed/otjizecream/600/600"
+    ],
+    shortDescription: "Authentic cosmetic paste crafted from volcanic red ochre stone, unsalted butter fat, and aromatic mopane resin.",
+    longDescription: "Otjize is the iconic red paste used by Himba women for centuries to protect their skin and hair from the harsh Kalahari sun and dry desert winds, serving as both a sunscreen and a deep skin conditioner. It is handmade in small batches by community elders in Opuwo using pure, ethnically-sourced red ochre dust, clarified butterfat (otjize), and a blend of crushed resin (omumbiri). This 100g jar is perfect as a skin ointment or an educational cultural keepsake.",
+    stockQuantity: 45,
+    isDigital: false,
+    shipsFrom: "Opuwo, Kunene Region, Namibia",
+    shippingClass: "International",
+    makerStory: "Hand-blended by the Opuwo Women's Craft Cooperative, which supports local matriarchs and community schooling.",
+    materials: ["Volcanic Red Ochre", "Clarified Butter Fat", "Omumbiri Resin"],
+    careInstructions: "Store in a cool, dry place. For cosmetic use, test on a small patch of skin first.",
+    tags: ["Handmade", "Cultural", "Best seller", "Skincare"],
+    rating: 4.9,
+    reviewsCount: 42
+  },
+  {
+    id: "prod-2",
+    title: "Traditional Himba Otjize – 250g Family Jar",
+    slug: "traditional-himba-otjize-250g",
+    category: "Otjize & Body Care",
+    priceNad: 480,
+    image: "https://picsum.photos/seed/otjize250/600/600",
+    gallery: [
+      "https://picsum.photos/seed/otjize250/600/600",
+      "https://picsum.photos/seed/otjizecream/600/600"
+    ],
+    shortDescription: "A larger, family-sized portion of our pure, traditional red ochre and mopane paste.",
+    longDescription: "Our larger 250g jar of traditional Himba Otjize. Clarified butter is carefully simmered and combined with ground iron-rich hematite (ochre) stone and ground omumbiri tree bark. Highly valued by travelers and overlanders seeking natural skin hydration, insect repellent, and sunburn relief.",
+    stockQuantity: 30,
+    isDigital: false,
+    shipsFrom: "Opuwo, Kunene Region, Namibia",
+    shippingClass: "International",
+    makerStory: "Hand-ground by Himba artisans of the Purros Conservancy, with 100% of profits supporting community water boreholes.",
+    materials: ["Clarified Butterfat", "Hematite Ochre Dust", "Omumbiri Bark"],
+    careInstructions: "Keep jar sealed tightly when not in use. Do not expose to extreme direct sunlight.",
+    tags: ["Family Size", "Natural", "Skincare"],
+    rating: 4.8,
+    reviewsCount: 19
+  },
+  {
+    id: "prod-3",
+    title: "Himba Otjize Gift Set – Otjize + Leather Bracelet",
+    slug: "himba-otjize-gift-set",
+    category: "Gift Sets & Bundles",
+    priceNad: 390,
+    compareAtPriceNad: 450,
+    image: "https://picsum.photos/seed/giftset/600/600",
+    gallery: [
+      "https://picsum.photos/seed/giftset/600/600",
+      "https://picsum.photos/seed/leatherbracelet/600/600"
+    ],
+    shortDescription: "An elegant gift set containing a 100g jar of authentic red ochre paste and a hand-braided leather bracelet.",
+    longDescription: "An exceptional gift combination reflecting the visual pride of Kaokoland. It includes our flagship 100g jar of aromatic Otjize cream paired with a hand-woven leather bracelet crafted by master weavers. Ideal for enthusiasts of authentic African craft and ethical heritage.",
+    stockQuantity: 15,
+    isDigital: false,
+    shipsFrom: "Opuwo, Kunene Region, Namibia",
+    shippingClass: "International",
+    makerStory: "A collaborative piece made by elders at the Opuwo craft market and young leather weavers from Epupa.",
+    materials: ["Clarified Butter Fat", "Red Ochre Dust", "Cured Goat Leather", "Glass Beads"],
+    careInstructions: "Avoid soaking the leather bracelet in water.",
+    tags: ["Gift idea", "Handmade", "Bundle"],
+    rating: 5.0,
+    reviewsCount: 12
+  },
+  {
+    id: "prod-4",
+    title: "Himba-Style Leather Bracelet with Beads",
+    slug: "himba-style-leather-bracelet",
+    category: "Jewellery & Adornment",
+    priceNad: 180,
+    image: "https://picsum.photos/seed/bracelet/600/600",
+    gallery: [
+      "https://picsum.photos/seed/bracelet/600/600"
+    ],
+    shortDescription: "A hand-braided goat leather wristband adorned with traditional brass and glass beads.",
+    longDescription: "These beautiful bracelets are crafted by young Himba women near Opuwo. Cured goat leather is softened, sliced into fine strips, and braided tightly around a core. Traditional brass coils and colored glass beads are woven in, representing cattle ownership and dry-season rainfall patterns.",
+    variants: [
+      {
+        name: "Wrist Circumference",
+        options: ["Small (15-17cm)", "Medium (18-20cm)", "Large (21-23cm)"]
+      }
+    ],
+    stockQuantity: 60,
+    isDigital: false,
+    shipsFrom: "Opuwo, Kunene Region, Namibia",
+    shippingClass: "Local",
+    makerStory: "Woven by the Opuwo Young Girls' Weaving Circle, encouraging financial independence through heritage craft.",
+    materials: ["Cured Leather", "Brass Spun Wire", "Colored Glass Seed Beads"],
+    careInstructions: "Apply oil occasionally to keep the leather supple. Keep away from water.",
+    tags: ["Best seller", "Handmade", "Jewellery"],
+    rating: 4.7,
+    reviewsCount: 25
+  },
+  {
+    id: "prod-5",
+    title: "Traditional Anklet – Copper & Beads",
+    slug: "traditional-anklet-copper-beads",
+    category: "Jewellery & Adornment",
+    priceNad: 210,
+    image: "https://picsum.photos/seed/anklet/600/600",
+    gallery: [
+      "https://picsum.photos/seed/anklet/600/600"
+    ],
+    shortDescription: "A heavy, traditional Himba-style anklet made of spun copper wire and local clay beads.",
+    longDescription: "A representation of classic Kaokoland fashion. Himba women wear stacked anklets to protect their legs from snakebites and low thorny bush scrubs when herding cattle. Hand-coiled copper wire is wrapped around hard core fibers, offset by striking white and cobalt beads.",
+    variants: [
+      {
+        name: "Anklet Diameter",
+        options: ["S (8cm)", "M (9cm)", "L (10cm)"]
+      }
+    ],
+    stockQuantity: 25,
+    isDigital: false,
+    shipsFrom: "Opuwo, Kunene Region, Namibia",
+    shippingClass: "International",
+    makerStory: "Forged by metal-smith elders near Okandjombo, preserving metal-spinning techniques over four generations.",
+    materials: ["Spun Copper Wire", "Clay Core", "Local Glass Beads"],
+    careInstructions: "Polish the copper with lemon juice to restore the bright luster.",
+    tags: ["Jewellery", "Handmade", "Copper"],
+    rating: 4.9,
+    reviewsCount: 8
+  },
+  {
+    id: "prod-6",
+    title: "Carved Wooden Spoon – Himba Style",
+    slug: "carved-wooden-spoon-himba",
+    category: "Crafts & Home",
+    priceNad: 160,
+    image: "https://picsum.photos/seed/spoon/600/600",
+    gallery: [
+      "https://picsum.photos/seed/spoon/600/600"
+    ],
+    shortDescription: "Hand-carved mopane wood spoon with geometric heat-etched tribal patterns.",
+    longDescription: "Carved from dense, insect-resistant mopane wood, these spoons are used in traditional Himba households for serving sour milk (omahere) and maize porridge. Each spoon is carved using traditional adzes, hand-sanded with wild leaves, and decorated using heated metal tips to etch geographic cattle marks.",
+    stockQuantity: 35,
+    isDigital: false,
+    shipsFrom: "Opuwo, Kunene Region, Namibia",
+    shippingClass: "Local",
+    makerStory: "Carved by the Kaokoland Men's Woodworking Cooperative based in the remote Epupa region.",
+    materials: ["Mopane Wood", "Wild Seed Oils"],
+    careInstructions: "Hand wash only. Rub with food-safe oil every few months to prevent wood from drying out.",
+    tags: ["Woodcraft", "Home decor", "Kitchenware"],
+    rating: 4.6,
+    reviewsCount: 14
+  },
+  {
+    id: "prod-7",
+    title: "Small Decorative Ochre Pot",
+    slug: "small-decorative-ochre-pot",
+    category: "Crafts & Home",
+    priceNad: 190,
+    image: "https://picsum.photos/seed/pot/600/600",
+    gallery: [
+      "https://picsum.photos/seed/pot/600/600"
+    ],
+    shortDescription: "A small, fire-baked clay container decorated with natural ochre dyes.",
+    longDescription: "These miniature clay pots are traditionally used to store pure ground red ochre powder or fat-based cosmetics in Himba households. Hand-molded from riverbank clay near the Kunene River, sun-dried, and pit-fired with mopane bark. Decorated with geometric symbols using ochre slurry.",
+    stockQuantity: 18,
+    isDigital: false,
+    shipsFrom: "Opuwo, Kunene Region, Namibia",
+    shippingClass: "International",
+    makerStory: "Molded by clay-artisans near Ruacana, celebrating ancient fire-pit pottery traditions.",
+    materials: ["Kunene River Clay", "Bark Dye", "Red Ochre Powder"],
+    careInstructions: "Handle with care. Decorative use only; not waterproof.",
+    tags: ["Pottery", "Home decor", "Handmade"],
+    rating: 4.8,
+    reviewsCount: 22
+  },
+  {
+    id: "prod-8",
+    title: "Kunene Horizon – Unisex T-Shirt",
+    slug: "kunene-horizon-unisex-tshirt",
+    category: "Apparel (T-shirts)",
+    priceNad: 320,
+    compareAtPriceNad: 350,
+    image: "https://picsum.photos/seed/tshirt1/600/600",
+    gallery: [
+      "https://picsum.photos/seed/tshirt1/600/600",
+      "https://picsum.photos/seed/tshirtback1/600/600"
+    ],
+    shortDescription: "A screen-printed unisex cotton tee featuring the graphic outline of the Kaokoland mountains.",
+    longDescription: "Celebrate the vast horizons of northwest Namibia. This premium heavyweight t-shirt is screen-printed in Windhoek using non-toxic inks on ethically sourced African organic cotton. It depicts the stunning, flat-topped mountain profiles of Purros under a radiant Namibian sun.",
+    variants: [
+      {
+        name: "Size",
+        options: ["S", "M", "L", "XL", "XXL"]
+      },
+      {
+        name: "Color",
+        options: ["Desert Ochre", "Charcoal Night", "Sand White"]
+      }
+    ],
+    stockQuantity: 100,
+    isDigital: false,
+    shipsFrom: "Opuwo, Namibia",
+    shippingClass: "Local",
+    makerStory: "Designed by local artist Vekondja and printed by Namibian garment houses using 100% African cotton.",
+    materials: ["100% Organic African Cotton", "Water-based Inks"],
+    careInstructions: "Machine wash cold inside out. Tumble dry low or hang in shade. Do not iron directly on print.",
+    tags: ["Apparel", "Cotton", "Graphic Tee"],
+    rating: 4.9,
+    reviewsCount: 31
+  },
+  {
+    id: "prod-9",
+    title: "Moro Kunene – Cultural Text Tee",
+    slug: "moro-kunene-cultural-text-tee",
+    category: "Apparel (T-shirts)",
+    priceNad: 320,
+    image: "https://picsum.photos/seed/tshirt2/600/600",
+    gallery: [
+      "https://picsum.photos/seed/tshirt2/600/600"
+    ],
+    shortDescription: "A minimalist typography t-shirt featuring the local Otjiherero greeting 'Moro Kunene'.",
+    longDescription: "A stylish way to display local heritage. Screen-printed with the warm, daily Otjiherero phrase of respect 'Moro' (Hello/Welcome) on the chest, and 'Kunene Trails' in neat display lettering on the left sleeve. Made of breathable, pre-shrunk cotton for overland comfort.",
+    variants: [
+      {
+        name: "Size",
+        options: ["S", "M", "L", "XL"]
+      },
+      {
+        name: "Color",
+        options: ["Earthy Terracotta", "Olive Green", "Charcoal"]
+      }
+    ],
+    stockQuantity: 80,
+    isDigital: false,
+    shipsFrom: "Opuwo, Namibia",
+    shippingClass: "Local",
+    makerStory: "Ethically sewn and screen-printed within Namibia as part of our direct Opuwo community integration effort.",
+    materials: ["100% Combed Cotton"],
+    careInstructions: "Wash with similar colors. Do not bleach. Warm iron.",
+    tags: ["Apparel", "Slogan Tee", "Typography"],
+    rating: 4.7,
+    reviewsCount: 15
+  },
+  {
+    id: "prod-10",
+    title: "I Survived the Kunene Roads – Self-Drive Tee",
+    slug: "i-survived-kunene-roads-tee",
+    category: "Apparel (T-shirts)",
+    priceNad: 340,
+    image: "https://picsum.photos/seed/tshirt3/600/600",
+    gallery: [
+      "https://picsum.photos/seed/tshirt3/600/600"
+    ],
+    shortDescription: "The ultimate badge of honor for overlanders who have braved the corrugated tracks of Kaokoland.",
+    longDescription: "A humorous, durable tribute to the adventure of Kaokoland driving. Screen-printed with a rugged 4x4 rig climbing Van Zyl's Pass alongside the bold caption 'I Survived the Kunene Roads - Namibia'. Constructed with double-stitched seams to withstand the rough camp washes.",
+    variants: [
+      {
+        name: "Size",
+        options: ["M", "L", "XL", "XXL", "3XL"]
+      },
+      {
+        name: "Color",
+        options: ["Desert Khaki", "Olive Green", "Sand"]
+      }
+    ],
+    stockQuantity: 120,
+    isDigital: false,
+    shipsFrom: "Opuwo, Namibia",
+    shippingClass: "Local",
+    makerStory: "Created to celebrate the self-drive spirit, with 5% of proceeds funding gravel-road safety signage in the region.",
+    materials: ["100% Ringspun Cotton", "Heavyweight 180gsm"],
+    careInstructions: "Iron on reverse side. Normal machine wash cycles.",
+    tags: ["Overlanding", "Self-Drive", "Apparel", "Best seller"],
+    rating: 4.9,
+    reviewsCount: 56
+  },
+  {
+    id: "prod-11",
+    title: "Kunene Traveller Pack – T-Shirt + Otjize + Bracelet",
+    slug: "kunene-traveller-pack",
+    category: "Gift Sets & Bundles",
+    priceNad: 590,
+    compareAtPriceNad: 680,
+    image: "https://picsum.photos/seed/bundlepack/600/600",
+    gallery: [
+      "https://picsum.photos/seed/bundlepack/600/600",
+      "https://picsum.photos/seed/tshirt1/600/600",
+      "https://picsum.photos/seed/otjize100/600/600"
+    ],
+    shortDescription: "The ultimate Kaokoland collection: includes your choice of mountain graphic tee, 100g red ochre jar, and beaded bracelet.",
+    longDescription: "A comprehensive souvenir pack celebrating everything Kunene. Save over 15% with this unified bundle, perfect as a commemorative souvenir of your self-drive travels or as a premium gift. Features the Horizon Unisex T-Shirt, a 100g Traditional Otjize paste, and the hand-braided leather bracelet.",
+    variants: [
+      {
+        name: "T-Shirt Size",
+        options: ["S", "M", "L", "XL", "XXL"]
+      },
+      {
+        name: "T-Shirt Color",
+        options: ["Desert Ochre", "Charcoal Night"]
+      }
+    ],
+    stockQuantity: 12,
+    isDigital: false,
+    shipsFrom: "Opuwo, Kunene Region, Namibia",
+    shippingClass: "International",
+    makerStory: "A curated bundle highlighting our partnerships with weavers, potters, and local screen-printers.",
+    materials: ["Organic Cotton", "Goat Leather", "Butterfat", "Red Ochre Paste"],
+    careInstructions: "Refer to care labels on individual items inside the parcel.",
+    tags: ["Bundle", "Gift idea", "Best seller", "Value pack"],
+    rating: 5.0,
+    reviewsCount: 9
+  },
+  {
+    id: "prod-12",
+    title: "Little Kunene Explorer – Kids’ T-Shirt",
+    slug: "little-kunene-explorer-kids-tee",
+    category: "Apparel (T-shirts)",
+    priceNad: 260,
+    image: "https://picsum.photos/seed/kidstshirt/600/600",
+    gallery: [
+      "https://picsum.photos/seed/kidstshirt/600/600"
+    ],
+    shortDescription: "A soft, pre-shrunk cotton tee for young overlanders, featuring a hand-drawn giraffe outline.",
+    longDescription: "A lovely t-shirt for kids who love wild safaris. Screen-printed with a playful, hand-drawn outline of a desert giraffe under a mopane leaf, with the text 'Little Kunene Explorer' printed underneath in a soft, round font. Extremely gentle on sensitive skin.",
+    variants: [
+      {
+        name: "Age / Size",
+        options: ["2-3 Years", "4-5 Years", "6-8 Years", "9-11 Years"]
+      },
+      {
+        name: "Color",
+        options: ["Sunny Yellow", "Desert Sand", "Sky Blue"]
+      }
+    ],
+    stockQuantity: 40,
+    isDigital: false,
+    shipsFrom: "Opuwo, Namibia",
+    shippingClass: "Local",
+    makerStory: "Locally screen-printed, supporting community youth workshops in northern Namibia.",
+    materials: ["100% Ultra-Soft Combed Cotton", "Water-based Child-safe Inks"],
+    careInstructions: "Wash warm inside out. Tumble dry warm.",
+    tags: ["Kids", "Apparel", "Cotton"],
+    rating: 4.8,
+    reviewsCount: 14
+  }
+];
+

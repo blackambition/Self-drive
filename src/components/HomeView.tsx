@@ -5,8 +5,9 @@
 
 import React, { useState } from "react";
 import { Compass, Calendar, ArrowRight, ShieldCheck, Mail, MapPin, Star, Sparkles, Check } from "lucide-react";
-import { experiences, selfDriveRoutes, IMAGES } from "../data";
-import { Experience, SelfDriveRoute } from "../types";
+import { experiences, selfDriveRoutes, blogPosts, products, IMAGES } from "../data";
+import { Experience, SelfDriveRoute, Product } from "../types";
+import { useCurrency } from "./CurrencyContext";
 
 interface HomeViewProps {
   setTab: (tab: string, data?: any) => void;
@@ -14,6 +15,7 @@ interface HomeViewProps {
 }
 
 export default function HomeView({ setTab, onSelectItem }: HomeViewProps) {
+  const { formatPrice } = useCurrency();
   const [leadEmail, setLeadEmail] = useState("");
   const [leadSubmitted, setLeadSubmitted] = useState(false);
 
@@ -117,7 +119,7 @@ export default function HomeView({ setTab, onSelectItem }: HomeViewProps) {
                 <div className="flex items-center justify-between border-t border-white/20 pt-4">
                   <div className="flex flex-col">
                     <span className="text-[10px] uppercase tracking-widest opacity-70">From</span>
-                    <span className="text-2xl font-bold font-mono">N$ {heroExperience.priceNad.toLocaleString()}</span>
+                    <span className="text-2xl font-bold font-mono">{formatPrice(heroExperience.priceNad)}</span>
                   </div>
                   <span className="bg-white text-brand-charcoal px-6 py-3.5 text-[10px] font-bold uppercase tracking-widest hover:bg-brand-charcoal hover:text-white transition-colors">
                     Book Experience
@@ -159,7 +161,7 @@ export default function HomeView({ setTab, onSelectItem }: HomeViewProps) {
                   </div>
                 </div>
                 <button className="text-[11px] font-bold uppercase tracking-widest border-b border-white pb-1 group-hover:text-brand-terracotta group-hover:border-brand-terracotta transition-colors">
-                  Get Route — N$ {heroRoute.priceNad.toLocaleString()}
+                  Get Route — {formatPrice(heroRoute.priceNad)}
                 </button>
               </div>
             </div>
@@ -262,7 +264,7 @@ export default function HomeView({ setTab, onSelectItem }: HomeViewProps) {
                 <div className="border-t border-brand-charcoal/10 pt-4 flex items-center justify-between">
                   <div>
                     <span className="block text-[9px] text-brand-charcoal/40 uppercase tracking-widest mb-0.5">Starting from</span>
-                    <span className="font-mono text-base font-bold text-brand-terracotta">N$ {exp.priceNad.toLocaleString()}</span>
+                    <span className="font-mono text-base font-bold text-brand-terracotta">{formatPrice(exp.priceNad)}</span>
                   </div>
                   <button
                     onClick={() => handleViewDetails("detail-experience", exp.id)}
@@ -345,7 +347,7 @@ export default function HomeView({ setTab, onSelectItem }: HomeViewProps) {
                   <div className="border-t border-brand-charcoal/10 pt-6 flex items-center justify-between">
                     <div>
                       <span className="block text-[9px] text-brand-charcoal/40 uppercase tracking-widest mb-0.5">Digital Pack Price</span>
-                      <span className="font-mono text-base font-bold text-brand-terracotta">N$ {route.priceNad.toLocaleString()}</span>
+                      <span className="font-mono text-base font-bold text-brand-terracotta">{formatPrice(route.priceNad)}</span>
                     </div>
                     <button
                       onClick={() => handleViewDetails("detail-route", route.id)}
@@ -354,6 +356,232 @@ export default function HomeView({ setTab, onSelectItem }: HomeViewProps) {
                       View Digital Pack
                     </button>
                   </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 4.5 LOCAL TIPS & INSIGHTS BLOG SECTION */}
+      <section id="homepage-blog" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div className="flex items-end justify-between border-b border-brand-charcoal/10 pb-6">
+          <div className="space-y-2">
+            <span className="text-brand-terracotta font-sans font-bold text-[10px] uppercase tracking-[0.3em] block">
+              Kunene Basecamp Knowledge
+            </span>
+            <h2 className="font-serif text-3xl sm:text-4xl font-light text-brand-charcoal leading-none">
+              Local Tips & <span className="italic font-normal">Kunene Insights</span>
+            </h2>
+          </div>
+          <button
+            onClick={() => setTab("blog")}
+            className="text-brand-charcoal hover:text-brand-terracotta text-xs font-bold uppercase tracking-[0.2em] flex items-center space-x-1 transition-colors group shrink-0"
+          >
+            <span>Read All Insights</span>
+            <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
+          </button>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {blogPosts.slice(0, 3).map((post) => (
+            <div
+              key={post.id}
+              onClick={() => setTab("blog")}
+              className="group bg-white border border-brand-charcoal/10 hover:border-brand-terracotta transition-all duration-300 flex flex-col justify-between cursor-pointer"
+            >
+              <div>
+                <div className="h-44 overflow-hidden relative border-b border-brand-charcoal/10">
+                  <img
+                    src={post.image}
+                    alt={post.title}
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    referrerPolicy="no-referrer"
+                  />
+                  <span className="absolute top-3 left-3 px-2 py-0.5 text-[9px] font-bold uppercase tracking-widest text-brand-terracotta bg-white border border-brand-charcoal/10">
+                    {post.category}
+                  </span>
+                </div>
+                <div className="p-6 space-y-3">
+                  <div className="flex items-center space-x-2 text-[9px] text-brand-charcoal/40 font-bold uppercase tracking-wider">
+                    <span>{post.publishDate}</span>
+                    <span>&bull;</span>
+                    <span>{post.readTime}</span>
+                  </div>
+                  <h3 className="font-serif font-bold text-brand-charcoal text-base group-hover:text-brand-terracotta transition-colors line-clamp-2 leading-snug">
+                    {post.title}
+                  </h3>
+                  <p className="text-brand-charcoal/60 text-xs font-sans line-clamp-3 leading-relaxed">
+                    {post.excerpt}
+                  </p>
+                </div>
+              </div>
+              <div className="p-6 pt-0 flex items-center text-[10px] font-bold uppercase tracking-wider text-brand-terracotta group-hover:text-brand-charcoal transition-colors">
+                <span>Read Full Insight</span>
+                <ArrowRight className="w-3.5 h-3.5 ml-1.5 transform group-hover:translate-x-1 transition-transform" />
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 4.6 KUNENE TRADITIONAL MARKETPLACE TEASER */}
+      <section id="marketplace-teaser" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div className="flex items-end justify-between border-b border-brand-charcoal/10 pb-6">
+          <div className="space-y-2">
+            <span className="text-brand-terracotta font-sans font-bold text-[10px] uppercase tracking-[0.3em] block">
+              Ethical Commerce
+            </span>
+            <h2 className="font-serif text-3xl sm:text-4xl font-light text-brand-charcoal leading-none">
+              Traditional Crafts <span className="italic font-normal">&amp; Himba Artistry</span>
+            </h2>
+          </div>
+          <button
+            onClick={() => setTab("shop")}
+            className="text-brand-charcoal hover:text-brand-terracotta text-xs font-bold uppercase tracking-[0.2em] flex items-center space-x-1 transition-colors group shrink-0"
+          >
+            <span>Visit Online Store</span>
+            <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
+          </button>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
+          <div className="md:col-span-7 bg-brand-cream/40 border border-brand-charcoal/10 p-8 sm:p-10 flex flex-col justify-between space-y-8">
+            <div className="space-y-4">
+              <span className="text-[10px] bg-brand-terracotta/15 text-brand-terracotta font-bold uppercase tracking-widest px-2.5 py-1 rounded-sm self-start inline-block">
+                Artisanal Highlight
+              </span>
+              <h3 className="font-serif text-2xl sm:text-3xl font-bold text-brand-charcoal leading-tight">
+                Authentic Otjize Paste &amp; Hand-Woven Jewellery
+              </h3>
+              <p className="text-brand-charcoal/70 text-xs sm:text-sm leading-relaxed font-sans">
+                Each product is sourced directly from Himba families and cooperatives at our Opuwo Craft Cooperative headquarters. By buying digital self-drive maps and physical products, you contribute directly to local micro-entrepreneurs.
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                <div className="space-y-1">
+                  <h4 className="font-bold text-xs text-brand-charcoal">&bull; Pure Otjize Paste</h4>
+                  <p className="text-[11px] text-brand-charcoal/50 font-sans">Hand-blended red ochre &amp; fat.</p>
+                </div>
+                <div className="space-y-1">
+                  <h4 className="font-bold text-xs text-brand-charcoal">&bull; Traditional Jewellery</h4>
+                  <p className="text-[11px] text-brand-charcoal/50 font-sans">Omba shells, metal beads, leather cuffs.</p>
+                </div>
+                <div className="space-y-1">
+                  <h4 className="font-bold text-xs text-brand-charcoal">&bull; Hand-woven Basketry</h4>
+                  <p className="text-[11px] text-brand-charcoal/50 font-sans">Palm leaf weaving for home decor.</p>
+                </div>
+                <div className="space-y-1">
+                  <h4 className="font-bold text-xs text-brand-charcoal">&bull; Branded Overland Apparel</h4>
+                  <p className="text-[11px] text-brand-charcoal/50 font-sans">High-grade screen-printed T-shirts.</p>
+                </div>
+              </div>
+            </div>
+            <button
+              onClick={() => setTab("shop")}
+              className="px-8 py-3.5 bg-brand-charcoal hover:bg-brand-terracotta text-white text-[10px] font-bold uppercase tracking-widest transition-colors self-start cursor-pointer"
+            >
+              Shop Authentic Crafts
+            </button>
+          </div>
+
+          <div className="md:col-span-5 relative h-80 md:h-auto min-h-[300px] overflow-hidden group border border-brand-charcoal/10">
+            <img 
+              src="https://images.unsplash.com/photo-1605721911519-3dfeb3be25e7?auto=format&fit=crop&w=800&q=80" 
+              alt="Himba jewelry and crafts" 
+              className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-102"
+              referrerPolicy="no-referrer"
+            />
+            <div className="absolute inset-0 bg-stone-900/10 group-hover:bg-stone-900/20 transition-all" />
+            <div className="absolute bottom-6 left-6 right-6 bg-white/95 backdrop-blur-md p-5 border border-brand-charcoal/10 text-stone-900">
+              <span className="text-[9px] font-bold uppercase tracking-wider text-brand-terracotta">Opuwo Cooperative</span>
+              <h4 className="font-serif font-bold text-sm mt-0.5">Direct Economic Empowerment</h4>
+              <p className="text-[10px] text-stone-600 font-sans mt-1">100% of physical store profits are paid out directly to the specific craft weavers and jewellery makers.</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Featured Products Grid */}
+        <div className="space-y-6 pt-10 border-t border-brand-charcoal/10">
+          <div className="flex items-end justify-between">
+            <div className="space-y-1">
+              <span className="text-brand-terracotta font-sans font-bold text-[9px] uppercase tracking-widest block">
+                Direct community fund
+              </span>
+              <h3 className="font-serif text-2xl font-bold text-brand-charcoal">
+                Featured Opuwo Co-Op Products
+              </h3>
+            </div>
+            <button
+              onClick={() => setTab("shop")}
+              className="text-brand-terracotta hover:text-brand-charcoal text-xs font-bold uppercase tracking-[0.2em] flex items-center space-x-1 transition-colors group"
+            >
+              <span>Browse All Products</span>
+              <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {products.filter((p: Product) => ["prod-1", "prod-4", "prod-8", "prod-11"].includes(p.id)).map((p) => (
+              <div
+                key={p.id}
+                onClick={() => handleViewDetails("shop", p.id)}
+                className="group cursor-pointer bg-white border border-brand-charcoal/10 hover:border-brand-terracotta transition-all flex flex-col justify-between p-4 h-full"
+              >
+                <div className="space-y-3">
+                  {/* Image */}
+                  <div className="aspect-square w-full overflow-hidden bg-brand-cream/5 border border-brand-charcoal/5 relative">
+                    <img
+                      src={p.image}
+                      alt={p.title}
+                      className="w-full h-full object-cover group-hover:scale-102 transition-transform duration-700"
+                      referrerPolicy="no-referrer"
+                    />
+                    {p.compareAtPriceNad && (
+                      <span className="absolute top-2.5 left-2.5 bg-brand-terracotta text-white text-[8px] font-bold uppercase tracking-widest px-2 py-0.5">
+                        Sale
+                      </span>
+                    )}
+                    {p.tags.includes("Best seller") && (
+                      <span className="absolute top-2.5 right-2.5 bg-brand-charcoal text-white text-[8px] font-bold uppercase tracking-widest px-2 py-0.5">
+                        Best Seller
+                      </span>
+                    )}
+                  </div>
+
+                  {/* Info */}
+                  <div className="space-y-1">
+                    <div className="flex items-center justify-between text-[8px] uppercase tracking-wider font-bold">
+                      <span className="text-brand-terracotta">{p.category}</span>
+                      <span className="flex items-center text-brand-charcoal/45">
+                        <Star className="w-2.5 h-2.5 fill-current text-amber-500 mr-0.5 shrink-0" />
+                        <span>{p.rating}</span>
+                      </span>
+                    </div>
+                    
+                    <h4 className="font-serif font-bold text-brand-charcoal text-sm group-hover:text-brand-terracotta transition-colors leading-tight line-clamp-1">
+                      {p.title}
+                    </h4>
+                    <p className="text-[10px] text-brand-charcoal/60 leading-normal line-clamp-2">
+                      {p.shortDescription}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Price & Action */}
+                <div className="border-t border-brand-charcoal/10 pt-3 mt-4 flex items-center justify-between">
+                  <div>
+                    <span className="block text-[8px] text-brand-charcoal/40 uppercase tracking-wider">Price</span>
+                    <div className="flex items-baseline space-x-1">
+                      <span className="font-mono text-xs font-bold text-brand-terracotta">{formatPrice(p.priceNad)}</span>
+                      {p.compareAtPriceNad && (
+                        <span className="font-mono text-[9px] text-brand-charcoal/30 line-through">{formatPrice(p.compareAtPriceNad)}</span>
+                      )}
+                    </div>
+                  </div>
+                  <span className="text-[9px] font-bold uppercase tracking-wider text-brand-charcoal group-hover:text-brand-terracotta flex items-center space-x-1 transition-colors">
+                    <span>View Product</span>
+                    <ArrowRight className="w-3 h-3 transform group-hover:translate-x-1 transition-transform text-brand-terracotta" />
+                  </span>
                 </div>
               </div>
             ))}

@@ -91,8 +91,10 @@ export interface BlogPost {
   image: string;
   author: string;
   publishDate: string;
-  category: "Safety" | "Culture" | "Guides" | "Seasons";
+  category: "Safety" | "Culture" | "Guides" | "Seasons" | "Wildlife";
   readTime: string;
+  linkedExperienceId?: string;
+  linkedRouteId?: string;
 }
 
 export interface Testimonial {
@@ -107,8 +109,8 @@ export interface Testimonial {
 
 export interface CartItem {
   cartId: string; // Unique ID for cart item
-  productId: string; // Refers to Experience.id or SelfDriveRoute.id
-  productType: "experience" | "route";
+  productId: string; // Refers to Experience.id, SelfDriveRoute.id, or Product.id
+  productType: "experience" | "route" | "product";
   title: string;
   priceNad: number;
   image: string;
@@ -116,6 +118,7 @@ export interface CartItem {
   // Specific properties
   date?: string; // For experiences
   guests?: number; // For experiences (affects pricing if multi-guest)
+  selectedVariant?: string; // e.g., "Size: M", "100g Jar"
 }
 
 export interface BookingEnquiry {
@@ -145,4 +148,31 @@ export interface Order {
   totalPriceNad: number;
   purchaseDate: string;
   paymentStatus: string;
+}
+
+export interface Product {
+  id: string;
+  title: string;
+  slug: string;
+  category: "Otjize & Body Care" | "Jewellery & Adornment" | "Crafts & Home" | "Apparel (T-shirts)" | "Gift Sets & Bundles";
+  priceNad: number;
+  compareAtPriceNad?: number;
+  image: string;
+  gallery: string[];
+  shortDescription: string;
+  longDescription: string;
+  variants?: {
+    name: string; // e.g. "Size"
+    options: string[]; // e.g. ["S", "M", "L"]
+  }[];
+  stockQuantity: number;
+  isDigital: boolean;
+  shipsFrom: string;
+  shippingClass: "Local" | "Regional" | "International";
+  makerStory: string;
+  materials: string[];
+  careInstructions: string;
+  tags: string[];
+  rating: number;
+  reviewsCount: number;
 }
