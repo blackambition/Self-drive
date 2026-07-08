@@ -1,0 +1,6 @@
+{
+  "name": "Kunene Trails",
+  "description": "Your digital gateway to Himba culture and self-drive adventures in Namibia's Kunene Region. Explore authentic cultural tours, purchase digital GPX route packages, and book local stays.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
